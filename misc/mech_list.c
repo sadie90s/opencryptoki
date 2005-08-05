@@ -301,6 +301,9 @@
 #define CUSTOM_MECH_RIPEMD160 3
 #define CUSTOM_MECH_DSA 4
 
+/**
+ * An example of a library's way of representing a mechanism.
+ */
 struct custom_mech_descriptor {
 	int mech_type;
 	int min_key_size;
@@ -315,6 +318,12 @@ struct custom_mech_descriptor {
 	int support_verify;
 };
 
+/**
+ * Something like this should actually be filled in by querying the
+ * driver for what is available; if the library supports software
+ * fallback, then the CKF_HW flag should not be set so openCryptoki is
+ * aware of what really is hardware accelerated and what is not.
+ */
 struct custom_mech_descriptor library_specific_mechs[] = {
 	{CUSTOM_MECH_TDES, 24, 24, 1, 1, 1, 0, 1, 1, 0, 0},
 	{CUSTOM_MECH_BLOWFISH, 16, 16, 1, 1, 1, 0, 1, 1, 0, 0},
@@ -343,7 +352,7 @@ struct mech_type_mapping mech_type_map[] = {
 };
 #define MECH_TYPE_MAP_SIZE 4
 
-CK_MECHANISM_TYPE pkcs11_mech_type_for_internal_type(int internal_type)
+static CK_MECHANISM_TYPE pkcs11_mech_type_for_internal_type(int internal_type)
 {
 	int i = 0;
 	CK_MECHANISM_TYPE pkcs11_type = CKM_VENDOR_DEFINED;
@@ -357,7 +366,12 @@ CK_MECHANISM_TYPE pkcs11_mech_type_for_internal_type(int internal_type)
 	return pkcs11_type;
 }
 
-void convert_internal_element_to_pkcs11_method_element(
+/**
+ * Example method that converts a library's internal mechanism
+ * descriptor into a PKCS#11 mechanism descriptor. Yours may look very
+ * different from this one...
+ */
+static void convert_internal_element_to_pkcs11_method_element(
 	MECH_LIST_ELEMENT *element, 
 	struct custom_mech_descriptor *internal_mech)
 {
@@ -395,13 +409,15 @@ void convert_internal_element_to_pkcs11_method_element(
 }
 
 /**
- * Generates a list of supported mechanisms.
+ * Generates a list of supported mechanisms. This is the function that
+ * openCryptoki will be calling directly with a pointer to a
+ * placeholder mech_list struct.
  *
  * @param head Pointer to placeholder mech_list struct; this function
  *             fills in the list by tagging on newly malloc'd
  *             mech_list structs off of this struct.
  */
-void fill_in_mech_list(struct mech_list *head)
+void generate_pkcs11_mech_list(struct mech_list *head)
 {
 	struct mech_list *item;
 	int i = 0;
