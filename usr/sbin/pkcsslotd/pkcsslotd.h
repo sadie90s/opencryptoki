@@ -384,10 +384,12 @@ extern int	SetupSignalHandlers ( void );
 extern void	slotdGenericSignalHandler( int Signal );
 
 
+/* pkcsslotd_util.c */
+void PopulateCKInfo( CK_INFO_PTR_64 ckinf );
+
 /* Cross Process locking */
 extern int	XProcLock(void);
 extern int	XProcUnLock(void);
-
 extern int	CreateXProcLock(void);
 
 
