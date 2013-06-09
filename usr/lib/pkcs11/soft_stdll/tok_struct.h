@@ -383,6 +383,9 @@ token_spec_t token_specific = {
 	// Triple DES
 	&token_specific_tdes_ecb,
 	&token_specific_tdes_cbc,
+	NULL,			// des3_ofb
+	NULL,			// des3_cfb
+	NULL,			// des3_mac
 	// RSA
 	&token_specific_rsa_decrypt,
 	&token_specific_rsa_encrypt,
@@ -425,6 +428,9 @@ token_spec_t token_specific = {
 	&token_specific_aes_ecb,
 	&token_specific_aes_cbc,
 	NULL,			// aes_ctr
+	NULL,			// aes_ofb
+	NULL,			// aes_cfb
+	NULL,			// aes_mac
 	// DSA
 	NULL,			// dsa_generate_keypair
 	NULL,			// dsa_sign
