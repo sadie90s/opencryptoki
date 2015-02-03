@@ -296,7 +296,6 @@
 #include "p11util.h"
 #include "defs.h"
 #include "host_defs.h"
-#include "msg.h"
 #include "h_extern.h"
 #include "sw_crypt.h"
 
